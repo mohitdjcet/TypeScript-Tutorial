@@ -6,7 +6,6 @@
     "target": "esnext",
     "types": [],
     "declaration": true,
-    "strict": true,
-    "strictNullChecks": true
+    "strict": true
   }
 }
