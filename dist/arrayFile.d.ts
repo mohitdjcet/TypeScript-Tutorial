@@ -1,1 +1,2 @@
-declare let data: (string | number)[];
+declare let prices: number[];
+declare let total: number;
