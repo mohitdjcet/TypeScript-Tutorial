@@ -1,13 +1,10 @@
 "use strict";
-let employee1 = {
-    id: 123,
-    userName: "Mohit",
-    // salary:40000
-};
-let employee2 = {
-    id: 345,
-    userName: "Rohit",
-    salary: 20000
-};
-console.log(employee1.userName);
-console.log(employee2.userName);
+// interface MultiplyFun {
+//   (x: number, y: number): number;
+// }
+let add = (x, y) => x + y;
+let sub = (x, y) => x - y;
+let mul = (x, y) => x * y;
+console.log(add(10, 5));
+console.log(sub(10, 5));
+console.log(mul(10, 5));

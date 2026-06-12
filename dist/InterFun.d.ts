@@ -1,7 +1,6 @@
-interface Employee {
-    readonly id: number;
-    userName: string;
-    salary?: number;
+interface Calculator {
+    (a: number, b: number): number;
 }
-declare let employee1: Employee;
-declare let employee2: Employee;
+declare let add: Calculator;
+declare let sub: Calculator;
+declare let mul: Calculator;
