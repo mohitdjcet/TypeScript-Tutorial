@@ -2,7 +2,7 @@ declare class Emp {
     protected salary: number;
     constructor(salary: number);
 }
-declare class Developer extends Emp {
+declare class Dev extends Emp {
     showSalary(): void;
 }
-declare const dev: Developer;
+declare const dev: Dev;
