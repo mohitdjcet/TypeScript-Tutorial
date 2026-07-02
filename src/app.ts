@@ -1,70 +1,47 @@
-// const msgPromise: Promise<string> = 
-//     new Promise((resolve)=>{
-//         setTimeout(()=>{
-//             resolve("Welcome to MD")
-//         },2000)
-//     })
-
-// msgPromise.then((message)=>{
-//     console.log(message);
-// })
-
-// const agePromise: Promise<number> = 
-//     new Promise((resolve)=>{
-//         setTimeout(()=>{
-//             resolve(30)
-//         },2000)
-//     })
-
-// agePromise.then((message)=>{
-//     console.log(message);
-// })
-
-// function getUser(): Promise<string>{
-//     return new Promise((resolve)=>{
-//         setTimeout(()=>{
-//             resolve("Mohit")
-//         },1000)
-//     })
-// }
-
-// async function showUser(){
-//     const user = await getUser();
-//     console.log(user);
-// }
-
-// showUser()
-
 // interface User{
-//     id: number;
+//     id:number;
 //     name:string;
+//     email: string
 // }
 
-// function getUser(): Promise<User>{
-//     return Promise.resolve({
-//         id:1,
-//         name:"Mohit"
+// async function getUser(): Promise<User[]>{
+//     const res = await fetch("https://jsonplaceholder.typicode.com/users");
+
+//     const users: User[] = await res.json();
+
+//     console.log(users);
+
+//     users.forEach((user)=>{
+//         console.log(user.name);
 //     })
 // }
 
-// getUser().then((user)=>{
-//     console.log(user.name);
-// })
+// getUser()
 
-function login(): Promise<string>{
-    return new Promise((resolve, reject)=>{
-        const success = false;
+// async function getUser() {
+//   try {
+//     const res = await fetch("https://jsonplaceholder.typicode.com/users");
 
-        if(success){
-            resolve("Login Fine")
-        } else{
-            reject("Invalid Username")
-        }
-    })
+//     const users =  await res.json();
+
+//     console.log(users);
+//   } catch (error) {
+//     console.log("Something went wrong");
+//   }
+// }
+
+
+import axios from "axios";
+interface Products{
+    id:number;
+    title:string;
+    price: string
 }
 
-login().then((msg)=>{
-    console.log(msg);
-}).catch((error)=>{
-    console.log(error);
-})
+async function getProduct(){
+    const res = await axios.get<Products[]>("https://fakestoreapi.com/products")
+
+    console.log(res.data);
+    
+}
+getProduct()
