@@ -1,55 +1,70 @@
-// function Logger(target: Function){
-//     console.log("Class Created");
-//     console.log(target.name);
+// const msgPromise: Promise<string> = 
+//     new Promise((resolve)=>{
+//         setTimeout(()=>{
+//             resolve("Welcome to MD")
+//         },2000)
+//     })
+
+// msgPromise.then((message)=>{
+//     console.log(message);
+// })
+
+// const agePromise: Promise<number> = 
+//     new Promise((resolve)=>{
+//         setTimeout(()=>{
+//             resolve(30)
+//         },2000)
+//     })
+
+// agePromise.then((message)=>{
+//     console.log(message);
+// })
+
+// function getUser(): Promise<string>{
+//     return new Promise((resolve)=>{
+//         setTimeout(()=>{
+//             resolve("Mohit")
+//         },1000)
+//     })
 // }
 
-// @Logger
-// class User{
-//     constructor(){
-//         console.log("User Const");
-//     }
+// async function showUser(){
+//     const user = await getUser();
+//     console.log(user);
 // }
 
-// const user = new User()
+// showUser()
 
-// function LogMethod(
-//     target:any,
-//     propertyKey: string,
-//     description: PropertyDescriptor
-// ){
-//     console.log(`Method: ${propertyKey}`);
+// interface User{
+//     id: number;
+//     name:string;
 // }
 
-// class User{
-//     @LogMethod
-//     login(){
-//         console.log("Login");
-//     }
+// function getUser(): Promise<User>{
+//     return Promise.resolve({
+//         id:1,
+//         name:"Mohit"
+//     })
 // }
 
-// function LogProperty(
-//     target:any,
-//     propertyKey:string
-// ){
-//     console.log(`Property: ${propertyKey}`);
-// }
+// getUser().then((user)=>{
+//     console.log(user.name);
+// })
 
-// class User{
-//     @LogProperty
-//     name = "Mohit"
-// }
+function login(): Promise<string>{
+    return new Promise((resolve, reject)=>{
+        const success = false;
 
-function LogParameter(
-    target:any,
-    methdName: string,
-    parameterIndex:number
-){
-    console.log(`Parameter Index: ${parameterIndex}`);
+        if(success){
+            resolve("Login Fine")
+        } else{
+            reject("Invalid Username")
+        }
+    })
 }
 
-class User{
-    login(
-        @LogParameter
-        username:string
-    ){}
-}
+login().then((msg)=>{
+    console.log(msg);
+}).catch((error)=>{
+    console.log(error);
+})
