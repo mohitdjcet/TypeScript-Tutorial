@@ -1,16 +1,40 @@
-import { company, greet } from "./user";
-import { Employee } from "./employee";
-import add from "./math";
-import * as Utils from "./utils"
+// namespace App{
+//     export function greet(){
+//         console.log("Welcome to Mohit");
+//     }
+// }
 
-console.log(company);
-console.log(greet("Mohit"));
+// App.greet()
 
-const emp = new Employee("Mohit");
-emp.showInfo();
+// namespace User{
+//     export const company = "Mohit Decodes";
 
-console.log(add(10,20));
+//     export function login(){
+//         console.log("User Logged In");
+//     }
+//     export class Emp{
+//         constructor(
+//             public name:string
+//         ){}
+//         show(){
+//             console.log(this.name);
+//         }
+//     }
+// }
 
-console.log(Utils.PI);
-console.log(Utils.square(5));
+// console.log(User.company);
+// User.login();
 
+// const emp = new User.Emp("Mohit")
+// emp.show()
+
+
+namespace Company{
+    export namespace HR{
+        export function hire(){
+            console.log("Hiring Emp");
+        }
+    }
+}
+
+Company.HR.hire()
