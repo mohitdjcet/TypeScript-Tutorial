@@ -1,40 +1,55 @@
-// namespace App{
-//     export function greet(){
-//         console.log("Welcome to Mohit");
+// function Logger(target: Function){
+//     console.log("Class Created");
+//     console.log(target.name);
+// }
+
+// @Logger
+// class User{
+//     constructor(){
+//         console.log("User Const");
 //     }
 // }
 
-// App.greet()
+// const user = new User()
 
-// namespace User{
-//     export const company = "Mohit Decodes";
+// function LogMethod(
+//     target:any,
+//     propertyKey: string,
+//     description: PropertyDescriptor
+// ){
+//     console.log(`Method: ${propertyKey}`);
+// }
 
-//     export function login(){
-//         console.log("User Logged In");
-//     }
-//     export class Emp{
-//         constructor(
-//             public name:string
-//         ){}
-//         show(){
-//             console.log(this.name);
-//         }
+// class User{
+//     @LogMethod
+//     login(){
+//         console.log("Login");
 //     }
 // }
 
-// console.log(User.company);
-// User.login();
+// function LogProperty(
+//     target:any,
+//     propertyKey:string
+// ){
+//     console.log(`Property: ${propertyKey}`);
+// }
 
-// const emp = new User.Emp("Mohit")
-// emp.show()
+// class User{
+//     @LogProperty
+//     name = "Mohit"
+// }
 
-
-namespace Company{
-    export namespace HR{
-        export function hire(){
-            console.log("Hiring Emp");
-        }
-    }
+function LogParameter(
+    target:any,
+    methdName: string,
+    parameterIndex:number
+){
+    console.log(`Parameter Index: ${parameterIndex}`);
 }
 
-Company.HR.hire()
+class User{
+    login(
+        @LogParameter
+        username:string
+    ){}
+}

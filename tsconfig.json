@@ -6,6 +6,7 @@
     "target": "esnext",
     "types": [],
     "declaration": true,
-    "strict": true
+    "strict": true,
+    "experimentalDecorators": true
   }
 }
