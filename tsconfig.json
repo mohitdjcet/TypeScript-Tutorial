@@ -2,7 +2,7 @@
   "compilerOptions": {
     "rootDir": "./src",
     "outDir": "./dist",
-    "module": "es6",
+    "module": "nodenext",
     "target": "esnext",
     "types": [],
     "declaration": true,
